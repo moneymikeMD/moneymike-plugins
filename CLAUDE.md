@@ -32,14 +32,13 @@ All four are required status checks on `main`.
 ## The dependency trap — check this before every new or bumped entry
 
 A plugin's `dependencies` range in its own `plugin.json` is resolved by Claude Code against `<plugin>--vX.Y.Z` tags on the **dependency's own repository** — not `vX.Y.Z`, and not a tag on this repo. A
-range no such tag satisfies is a hard install failure through this marketplace (confirmed 2026-09-20: installing through a `CLAUDE_CONFIG_DIR`-isolated HTTPS test, `work-order-jira` and
-`night-watchman` both failed to resolve their `work-order` dependency until `work-order--v1.3.0`..`--v1.5.0` were tagged by hand on the work-order repo).
+range no such tag satisfies is a hard install failure through this marketplace.
 
 Before adding or bumping an entry: `git ls-remote --tags` the dependency's repo and confirm a `<dep>--vX.Y.Z` tag exists inside the declared range. Do not trust the plain `vX.Y.Z` release tag as a
 substitute — it is not what gets checked.
 
-work-order's release workflow tags `work-order--v` on every root release (work-order#44). Verified 2026-10-01: `night-watchman` (`^1.3.0`) and `work-order-jira` (`^1.2.0`) both resolve to
-`work-order--v1.9.0`. The `marketplace` CI job runs this check on every PR and weekly, so a tag line that stops being cut upstream turns it red here.
+work-order's release workflow tags `work-order--v` on every root release. The `marketplace` CI job checks every dependency range against those tags on each PR and weekly, so a tag line no longer
+cut upstream turns it red here.
 
 ## Governance
 
